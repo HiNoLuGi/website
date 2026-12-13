@@ -3,25 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HiNoLuGi — Software Engineering &amp; Legacy Modernization</title>
-  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <title>HiNoLuGi | Legacy Modernization Engineering</title>
+  <meta name="description" content="Independent legacy modernization engineering: readiness assessments, codebase analysis and migration planning, and specialist architecture for mainframe and other legacy systems.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 2rem; box-sizing: border-box; }
-    main { max-width: 38rem; text-align: center; }
-    .logo { display: block; width: 9rem; height: 9rem; margin: 0 auto 1.25rem; }
-    h1 { font-size: 2.5rem; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
-    p { font-size: 1.125rem; line-height: 1.6; color: #94a3b8; margin-bottom: 1.5rem; }
-    a { color: #38bdf8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
-    <img class="logo" src="hinolugi-logo.svg" alt="HiNoLuGi logo" width="144" height="144">
-    <h1>HiNoLuGi</h1>
-    <p>Software engineering, mainframe &amp; legacy modernization, and AI-assisted automation.</p>
-    <p><a href="mailto:info@hinolugi.com">info@hinolugi.com</a></p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header site-header--sticky">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#main">
+        <svg class="logo" viewBox="22 10 156 179" aria-hidden="true" focusable="false">
+          <path class="logo__frame" d="M148.5 48L169.28 60L169.28 140L100 180L30.72 140L30.72 60L100 20L120.8 32" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter"/>
+          <path class="logo__smile" d="M68 108Q100 138 132 108" stroke-width="12" stroke-linecap="round"/>
+          <circle class="logo__mark" cx="112" cy="76" r="4"/>
+          <circle class="logo__mark" cx="124" cy="60" r="6"/>
+          <circle class="logo__dot" cx="145.6" cy="22" r="11"/>
+        </svg>
+        HiNoLuGi
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#services">Services</a></li>
+          <li><a class="nav__link" href="#approach">Approach</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Independent practice · Available from January 2027</span>
+        <h1>Legacy modernization engineering</h1>
+        <p class="hero__lead">I help teams understand what their legacy systems depend on, decide what can move together, and build a migration plan they can test. While most of my experience is in mainframe modernization (COBOL, CICS, VSAM, Db2, JCL, and more), I also help with projects that start on other platforms, such as migrating Micro Focus COBOL to Java.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:info@hinolugi.com">Email me</a>
+          <a class="btn btn--secondary" href="https://www.linkedin.com/in/gpellicciotta/">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <span class="eyebrow">Services</span>
+        <h2 id="services-title">Where I can help</h2>
+        <p class="section__intro">Get an independent assessment, a detailed migration plan, or hands-on support for a program already underway.</p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Modernization readiness and pre-RFP assessments</h3>
+            <p class="card__text">Targeted codebase and dependency analysis before you commit to a rewrite, an RFP, or an AI pilot.</p>
+            <p class="card__text">In a fixed-scope engagement of two to four weeks, you get a prioritized list of risks, a comparison of viable options, and a recommendation on what to do next.</p>
+            <p class="card__audience">For system owners weighing options</p>
+          </article>
+          <article class="card">
+            <h3>Codebase analysis and migration planning</h3>
+            <p class="card__text">Detailed dependency maps and extracted specifications help you decide what needs to move together and how to test each migration wave.</p>
+            <p class="card__text">Runs in your environment; AI is optional.</p>
+            <p class="card__audience">For teams planning a migration</p>
+          </article>
+          <article class="card">
+            <h3>Specialist architecture and co-delivery</h3>
+            <p class="card__text">Analysis tooling and senior hands-on engineering for complex modernization projects.</p>
+            <p class="card__text">You keep the client relationship.</p>
+            <p class="card__audience">For migration vendors and integrators</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <span class="eyebrow">Approach</span>
+        <h2 id="approach-title">Repeatable analysis, AI-assisted delivery</h2>
+        <ul class="point-list">
+          <li class="point-list__item">
+            <h3>Start with verifiable facts</h3>
+            <p>Repeatable analysis starts with the source code, copybooks, data definitions, compile and link-edit scripts, and (if available) test data. Together, they show how the application is built, what it depends on, and how its data is structured. Findings can be traced to their sources and checked again as the system changes.</p>
+            <p>For example, if two programs update the same records within a single transaction, moving them together can avoid a temporary interface and the overhead of coordinating commits across platforms.</p>
+          </li>
+          <li class="point-list__item">
+            <h3>Use AI to accelerate the work</h3>
+            <p>AI cuts the time and effort needed to build analysis and migration tools.</p>
+            <p>It also helps make sense of the results. Teams can ask questions in plain language and get answers grounded in facts extracted from the application.</p>
+            <p>When properly integrated into the test workflow, AI helps run tests more efficiently, investigate why the old and new systems behave differently, and draft fixes.</p>
+          </li>
+          <li class="point-list__item">
+            <h3>Keep control of your code</h3>
+            <p>Core assessment tasks, including parsing and dependency mapping, can run inside your environment without an LLM.</p>
+            <p>If you choose to use AI, it can run there too, using a model endpoint you control.</p>
+          </li>
+          <li class="point-list__item">
+            <h3>Independent advice</h3>
+            <p>No vendor lock-in and no obligation to buy follow-up services, including candid advice on when to stabilize, wrap, convert, or rewrite.</p>
+            <p>I am not tied to any migration vendor and earn no commission on what you buy. If I ever work with a vendor you are considering, I tell you upfront.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <span class="eyebrow">About</span>
+        <h2 id="about-title">Giovanni Pellicciotta</h2>
+        <div class="text-columns">
+          <div>
+            <h3>Experience</h3>
+            <p>For 24 years I have worked on one problem: moving business-critical mainframe applications to modern platforms without breaking what they do.</p>
+            <p>I helped build Anubex from its early days as a Belgian startup and led its R&amp;D and core architecture through the Astadia and Amdocs acquisitions.</p>
+          </div>
+          <div>
+            <h3>Strengths</h3>
+            <p>I have used, built, and tested parsers, transpilers, and data migration pipelines for most of my career. Working as a migration engineer and technical architect on many complex migrations taught me how much a plan depends on the details.</p>
+            <p>A good plan sets goals the team can test, automates checks they can rerun, and decides what can move together. Performance, temporary interfaces, transactions across systems, and each department's business calendar all shape that decision.</p>
+          </div>
+          <div>
+            <h3>What I offer</h3>
+            <p>An independent assessment of your legacy systems, realistic estimates, and help planning and guiding the migration.</p>
+            <p>I am based in Belgium and available to work remotely with teams worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title">Planning or rescuing a legacy modernization?</h2>
+        <p class="section__intro">Tell me what is slowing you down. A first contact is always free of charge and without any obligation.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="mailto:info@hinolugi.com">info@hinolugi.com</a>
+          <a class="btn btn--secondary" href="https://www.linkedin.com/in/gpellicciotta/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 HiNoLuGi BV (in formation)</p>
+    </div>
+  </footer>
 </body>
 </html>

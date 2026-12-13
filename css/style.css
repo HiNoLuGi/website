@@ -1,0 +1,632 @@
+/* HiNoLuGi website stylesheet: design tokens and components.
+   Guide: docs/specs/visual-style-guide.md. Gallery: demo/visual-style-gallery.html. */
+
+/* tokens:start */
+
+/* Primitive tokens: raw values, never referenced by components. */
+:root {
+  /* Colors: navy, teal and amber follow the HiNoLuGi logo (navy-900, teal-500 and amber-400; teal-300 on dark). */
+  --navy-950: #0b1826;
+  --navy-900: #12263a;
+  --navy-800: #1a3550;
+  --navy-700: #24476a;
+  --teal-300: #5fc4b6;
+  --teal-400: #22a598;
+  --teal-500: #138a80;
+  --teal-700: #0f6f67;
+  --amber-400: #f4a62a;
+  --gray-0: #ffffff;
+  --gray-50: #f3f6fa;
+  --gray-200: #d5dee8;
+  --gray-400: #9fb0c3;
+  --gray-600: #4f5f6e;
+
+  /* Typography: system fonts only, so the site loads nothing external. */
+  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-100: 0.875rem;
+  --font-size-200: 1rem;
+  --font-size-300: 1.125rem;
+  --font-size-400: 1.375rem;
+  --font-size-500: 1.75rem;
+  --font-size-600: clamp(2rem, 6vw, 3.25rem);
+  --font-weight-400: 400;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --line-height-tight: 1.15;
+  --line-height-body: 1.6;
+
+  /* Spacing: a 4 px based scale. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Radii, shadows, layers and widths. */
+  --radius-100: 0.5rem;
+  --radius-200: 1rem;
+  --radius-full: 999px;
+  --shadow-100: 0 1px 2px rgb(10 26 49 / 0.08), 0 4px 16px rgb(10 26 49 / 0.06);
+  --shadow-none: none;
+  --layer-base: 0;
+  --layer-header: 10;
+  --layer-skip-link: 20;
+  --width-content: 68rem;
+  --width-text: 42rem;
+  --size-touch: 2.75rem;
+  --size-logo: 2.5rem;
+  --border-width-100: 1px;
+  --border-width-focus: 3px;
+}
+
+/* Semantic tokens, light theme: the default. */
+:root {
+  --color-bg: var(--gray-50);
+  --color-surface: var(--gray-0);
+  --color-border: var(--gray-200);
+  --color-text: var(--navy-900);
+  --color-text-muted: var(--gray-600);
+  --color-link: var(--teal-700);
+  --color-eyebrow: var(--teal-700);
+  --color-nav: var(--teal-700);
+  --color-nav-hover: var(--navy-900);
+  --color-accent: var(--amber-400);
+  --color-band: var(--teal-700);
+  --color-on-band: var(--gray-0);
+  --color-primary: var(--navy-900);
+  --color-primary-hover: var(--navy-700);
+  --color-on-primary: var(--gray-0);
+  --color-focus: var(--teal-500);
+  --color-logo-frame: var(--navy-900);
+  --color-logo-mark: var(--teal-500);
+  --color-logo-dot: var(--amber-400);
+  --shadow-card: var(--shadow-100);
+  color-scheme: light;
+}
+
+/* Semantic tokens, dark theme: follows the system unless data-theme="light" is set. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: var(--navy-950);
+    --color-surface: var(--navy-900);
+    --color-border: var(--navy-700);
+    --color-text: var(--gray-50);
+    --color-text-muted: var(--gray-400);
+    --color-link: var(--teal-300);
+    --color-eyebrow: var(--teal-300);
+    --color-nav: var(--teal-300);
+    --color-nav-hover: var(--gray-50);
+    --color-accent: var(--amber-400);
+    --color-primary: var(--teal-400);
+    --color-primary-hover: var(--teal-300);
+    --color-on-primary: var(--navy-950);
+    --color-focus: var(--teal-300);
+    --color-logo-frame: var(--gray-0);
+    --color-logo-mark: var(--teal-300);
+    --color-logo-dot: var(--amber-400);
+    --shadow-card: var(--shadow-none);
+    color-scheme: dark;
+  }
+}
+
+/* Semantic tokens, dark theme: explicit override. */
+:root[data-theme="dark"] {
+  --color-bg: var(--navy-950);
+  --color-surface: var(--navy-900);
+  --color-border: var(--navy-700);
+  --color-text: var(--gray-50);
+  --color-text-muted: var(--gray-400);
+  --color-link: var(--teal-300);
+  --color-eyebrow: var(--teal-300);
+  --color-nav: var(--teal-300);
+  --color-nav-hover: var(--gray-50);
+  --color-accent: var(--amber-400);
+  --color-primary: var(--teal-400);
+  --color-primary-hover: var(--teal-300);
+  --color-on-primary: var(--navy-950);
+  --color-focus: var(--teal-300);
+  --color-logo-frame: var(--gray-0);
+  --color-logo-mark: var(--teal-300);
+  --color-logo-dot: var(--amber-400);
+  --shadow-card: var(--shadow-none);
+  color-scheme: dark;
+}
+
+/* Semantic typography and layout roles. */
+:root {
+  --font-body: var(--font-family-sans);
+  --text-small: var(--font-size-100);
+  --text-body: var(--font-size-200);
+  --text-lead: var(--font-size-300);
+  --text-h3: var(--font-size-400);
+  --text-h2: var(--font-size-500);
+  --text-h1: var(--font-size-600);
+  --gap-inline: var(--space-3);
+  --gap-block: var(--space-5);
+  --pad-page: var(--space-4);
+  --pad-card: var(--space-5);
+  --pad-section: var(--space-7);
+  --radius-control: var(--radius-full);
+  --radius-card: var(--radius-200);
+  --radius-focus: var(--radius-100);
+  --offset-anchor: var(--offset-anchor-phone);
+}
+
+/* Anchor offsets: the height of the sticky header, so nav jumps land below it. */
+:root {
+  --offset-anchor-phone: 7.5rem;
+  --offset-anchor-wide: 4.3rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --offset-anchor: var(--offset-anchor-wide);
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --pad-page: var(--space-6);
+    --pad-section: var(--space-8);
+  }
+}
+
+/* tokens:end */
+
+/* Base: document defaults. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--offset-anchor);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-700);
+  margin: 0 0 var(--space-4);
+}
+
+h1 {
+  font-size: var(--text-h1);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-600);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible,
+.is-focus {
+  outline: var(--border-width-focus) solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Container: centers content at a readable width. Variant: .container--text for prose. */
+.container {
+  width: 100%;
+  max-width: var(--width-content);
+  margin: 0 auto;
+  padding: 0 var(--pad-page);
+}
+
+.container--text {
+  max-width: calc(var(--width-text) + 2 * var(--pad-page));
+}
+
+/* Skip link: lets keyboard users jump past the header. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: calc(-1 * var(--size-touch) * 2);
+  z-index: var(--layer-skip-link);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-focus);
+}
+
+.skip-link:focus-visible {
+  top: var(--space-4);
+}
+
+/* Site header: wordmark plus section navigation; the nav moves below the wordmark on phones.
+   Variant: .site-header--sticky keeps the header at the top of the viewport while scrolling. */
+.site-header {
+  position: relative;
+  z-index: var(--layer-header);
+  background: var(--color-bg);
+  border-bottom: var(--border-width-100) solid var(--color-border);
+}
+
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  color: var(--color-text);
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-700);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* Logo: inline SVG mark whose parts take their colors from the logo tokens. */
+.logo {
+  display: block;
+  height: var(--size-logo);
+  width: auto;
+  flex: none;
+}
+
+.logo__frame {
+  fill: none;
+  stroke: var(--color-logo-frame);
+}
+
+.logo__mark {
+  fill: var(--color-logo-mark);
+}
+
+.logo__smile {
+  fill: none;
+  stroke: var(--color-logo-mark);
+}
+
+.logo__dot {
+  fill: var(--color-logo-dot);
+}
+
+/* Nav: uppercase teal section links; on phones a full-width row spread edge to edge. */
+.nav {
+  flex-basis: 100%;
+}
+
+.nav__list {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .nav {
+    flex-basis: auto;
+  }
+
+  .nav__list {
+    justify-content: flex-end;
+  }
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  padding: 0 var(--space-1);
+  color: var(--color-nav);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-700);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+@media (min-width: 40rem) {
+  .nav__link {
+    padding: 0 var(--space-3);
+  }
+}
+
+.nav__link:hover,
+.nav__link.is-hover {
+  background: var(--color-surface);
+  color: var(--color-nav-hover);
+}
+
+.nav__link:active,
+.nav__link.is-active {
+  color: var(--color-text-muted);
+}
+
+/* Button: link or button styled as an action. Variants: .btn--primary, .btn--secondary.
+   States: hover, focus-visible, active, disabled; .is-hover, .is-focus and .is-active show them in the gallery. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch);
+  padding: 0 var(--space-5);
+  border: var(--border-width-100) solid transparent;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: var(--font-weight-600);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover,
+.btn--primary.is-hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover,
+.btn--secondary.is-hover {
+  border-color: var(--color-text-muted);
+}
+
+.btn:active,
+.btn.is-active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Action group: a row of buttons that wraps on phones. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-inline);
+}
+
+/* Section: vertical rhythm for page sections. Variant: .section--surface for a contrasting band. */
+.section {
+  padding: var(--pad-section) 0;
+}
+
+.section--surface {
+  background: var(--color-surface);
+  border-top: var(--border-width-100) solid var(--color-border);
+  border-bottom: var(--border-width-100) solid var(--color-border);
+}
+
+.section__intro {
+  max-width: none;
+  text-wrap: balance;
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-lead);
+}
+
+/* Eyebrow: small label above a heading. */
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--color-eyebrow);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-700);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Hero: opening statement with lead text and actions. */
+.hero {
+  padding: var(--pad-section) 0;
+}
+
+.hero__lead {
+  text-wrap: balance;
+  color: var(--color-text-muted);
+  font-size: var(--text-lead);
+  margin-bottom: var(--space-6);
+}
+
+/* Card grid: one column on phones, three on wide screens. */
+.card-grid {
+  display: grid;
+  gap: var(--gap-block);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 56rem) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Card: a bordered block for one offer. Optional .card__audience band names who it is for,
+   pinned to the bottom edge so the bands line up across a row. */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-card);
+  background: var(--color-bg);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.card__text {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.card__text + .card__text {
+  margin-top: var(--space-4);
+}
+
+.card:has(.card__audience) {
+  padding-bottom: 0;
+}
+
+.card__text:has(+ .card__audience) {
+  margin-bottom: var(--space-5);
+}
+
+.card__audience {
+  margin: auto calc(-1 * var(--pad-card)) 0;
+  padding: var(--space-4) var(--pad-card);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-band);
+  color: var(--color-on-band);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-600);
+}
+
+/* Point list: principles with an accent marker. */
+.point-list {
+  display: grid;
+  gap: var(--gap-block);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .point-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.point-list__item {
+  padding-left: var(--space-4);
+  border-left: var(--border-width-focus) solid var(--color-accent);
+}
+
+.point-list__item p {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.point-list__item p + p {
+  margin-top: var(--space-4);
+}
+
+.point-list__item h3 {
+  margin-bottom: var(--space-2);
+}
+
+/* Text columns: titled blocks of running text side by side, filling the content width.
+   One column on phones, three on wide screens. */
+.text-columns {
+  display: grid;
+  gap: var(--gap-block) var(--space-6);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 56rem) {
+  .text-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.text-columns h3 {
+  margin-bottom: var(--space-2);
+}
+
+.text-columns p {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.text-columns p + p {
+  margin-top: var(--space-4);
+}
+
+/* Prose: running text at a readable width. */
+.prose {
+  max-width: var(--width-text);
+}
+
+.prose p {
+  color: var(--color-text-muted);
+}
+
+/* Site footer: closing line. */
+.site-footer {
+  padding: var(--space-6) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  border-top: var(--border-width-100) solid var(--color-border);
+}
+
+.site-footer p {
+  margin: 0;
+}
