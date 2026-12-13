@@ -14,6 +14,7 @@
   --teal-400: #22a598;
   --teal-500: #138a80;
   --teal-700: #0f6f67;
+  --teal-800: #0b5650;
   --amber-400: #f4a62a;
   --gray-0: #ffffff;
   --gray-50: #f3f6fa;
@@ -76,8 +77,8 @@
   --color-accent: var(--amber-400);
   --color-band: var(--teal-700);
   --color-on-band: var(--gray-0);
-  --color-primary: var(--navy-900);
-  --color-primary-hover: var(--navy-700);
+  --color-primary: var(--teal-700);
+  --color-primary-hover: var(--teal-800);
   --color-on-primary: var(--gray-0);
   --color-focus: var(--teal-500);
   --color-logo-frame: var(--navy-900);
@@ -155,8 +156,10 @@
   --offset-anchor: var(--offset-anchor-phone);
 }
 
-/* Anchor offsets: the height of the sticky header, so nav jumps land below it. */
+/* Anchor offsets: the height of the sticky header, so nav jumps land below it,
+   and of the sticky footer, so focused controls scrolled into view stay above it. */
 :root {
+  --offset-footer: 3rem;
   --offset-anchor-phone: 7.5rem;
   --offset-anchor-wide: 4.3rem;
 }
@@ -186,6 +189,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--offset-anchor);
+  scroll-padding-bottom: var(--offset-footer);
 }
 
 body {
@@ -449,11 +453,26 @@ a:hover {
   transform: none;
 }
 
-/* Action group: a row of buttons that wraps on phones. */
+/* Action group: a row of buttons that wraps on phones. Variant: .actions--center centers the row. */
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-inline);
+}
+
+.actions--center {
+  justify-content: center;
+}
+
+/* Action note: one muted line below an action group, such as a plain-text email address.
+   Variant: .actions-note--center matches a centered action group. */
+.actions-note {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+}
+
+.actions-note--center {
+  text-align: center;
 }
 
 /* Section: vertical rhythm for page sections. Variant: .section--surface for a contrasting band. */
@@ -619,12 +638,21 @@ a:hover {
   color: var(--color-text-muted);
 }
 
-/* Site footer: closing line. */
+/* Site footer: compact, centered closing line.
+   Variant: .site-footer--sticky keeps the footer at the bottom of the viewport while scrolling. */
 .site-footer {
-  padding: var(--space-6) 0;
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
   color: var(--color-text-muted);
   font-size: var(--text-small);
+  text-align: center;
   border-top: var(--border-width-100) solid var(--color-border);
+}
+
+.site-footer--sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--layer-header);
 }
 
 .site-footer p {
