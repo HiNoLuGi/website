@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HiNoLuGi | Articles</title>
+    <link>https://www.hinolugi.com/articles/</link>
+    <atom:link href="https://www.hinolugi.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical notes on analyzing, planning, and testing legacy modernization, with examples from public sample applications.</description>
+    <language>en</language>
+    <!-- Items: newest first, one per article; see docs/articles.md. -->
+    <item>
+      <title>Meet Big Iron Inn: a mainframe application built to test modernization</title>
+      <link>https://www.hinolugi.com/articles/meet-big-iron-inn/</link>
+      <guid>https://www.hinolugi.com/articles/meet-big-iron-inn/</guid>
+      <pubDate>Tue, 22 Dec 2026 08:30:00 +0100</pubDate>
+      <description>Modernization tools need a real legacy application to prove themselves. Public ones are rare, so Big Iron Inn was written from scratch, and today it is open source.</description>
+    </item>
+  </channel>
+</rss>

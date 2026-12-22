@@ -24,17 +24,21 @@
 
   /* Typography: system fonts only, so the site loads nothing external. */
   --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-size-50: 0.75rem;
   --font-size-100: 0.875rem;
   --font-size-200: 1rem;
   --font-size-300: 1.125rem;
   --font-size-400: 1.375rem;
   --font-size-500: 1.75rem;
+  --font-size-550: clamp(1.75rem, 5vw, 2.5rem);
   --font-size-600: clamp(2rem, 6vw, 3.25rem);
   --font-weight-400: 400;
   --font-weight-600: 600;
   --font-weight-700: 700;
   --line-height-tight: 1.15;
   --line-height-body: 1.6;
+  --line-height-code: 1.5;
 
   /* Spacing: a 4 px based scale. */
   --space-1: 0.25rem;
@@ -45,6 +49,9 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
+  /* Spacing in the element's own text size. */
+  --space-em-100: 1em;
+  --space-em-1000: 10em;
 
   /* Radii, shadows, layers and widths. */
   --radius-100: 0.5rem;
@@ -59,8 +66,12 @@
   --width-text: 42rem;
   --size-touch: 2.75rem;
   --size-logo: 2.5rem;
+  --size-icon: 1.25rem;
   --border-width-100: 1px;
   --border-width-focus: 3px;
+
+  /* Durations. */
+  --duration-4000: 4s;
 }
 
 /* Semantic tokens, light theme: the default. */
@@ -140,34 +151,36 @@
 :root {
   --font-body: var(--font-family-sans);
   --text-small: var(--font-size-100);
+  --text-fine: var(--font-size-50);
   --text-body: var(--font-size-200);
   --text-lead: var(--font-size-300);
   --text-h3: var(--font-size-400);
   --text-h2: var(--font-size-500);
   --text-h1: var(--font-size-600);
+  --text-title: var(--font-size-550);
+  --font-code: var(--font-family-mono);
+  --text-code: var(--font-size-100);
   --gap-inline: var(--space-3);
   --gap-block: var(--space-5);
+  --gap-fineprint: var(--space-em-1000);
+  --gap-article-end: var(--space-em-1000);
+  --gap-fineprint-end: var(--space-em-100);
   --pad-page: var(--space-4);
   --pad-card: var(--space-5);
   --pad-section: var(--space-7);
   --radius-control: var(--radius-full);
   --radius-card: var(--radius-200);
   --radius-focus: var(--radius-100);
-  --offset-anchor: var(--offset-anchor-phone);
+  --radius-code: var(--radius-100);
+  --offset-anchor: var(--offset-header);
+  --duration-slide: var(--duration-4000);
 }
 
-/* Anchor offsets: the height of the sticky header, so nav jumps land below it,
+/* Offsets: the height of the one-row sticky header, so nav jumps and the open menu land below it,
    and of the sticky footer, so focused controls scrolled into view stay above it. */
 :root {
   --offset-footer: 3rem;
-  --offset-anchor-phone: 7.5rem;
-  --offset-anchor-wide: 4.3rem;
-}
-
-@media (min-width: 40rem) {
-  :root {
-    --offset-anchor: var(--offset-anchor-wide);
-  }
+  --offset-header: 4.3rem;
 }
 
 @media (min-width: 48rem) {
@@ -284,7 +297,10 @@ a:hover {
   top: var(--space-4);
 }
 
-/* Site header: wordmark plus section navigation; the nav moves below the wordmark on phones.
+/* Site header: one row with the wordmark and the .site-menu, which holds the section navigation (.nav)
+   and the page navigation (.nav-pages).
+   Below 56rem a .menu-toggle button opens the menu as a popover panel below the header;
+   from 56rem the menu sits in the row and the button hides.
    Variant: .site-header--sticky keeps the header at the top of the viewport while scrolling. */
 .site-header {
   position: relative;
@@ -300,10 +316,9 @@ a:hover {
 
 .site-header__inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
+  gap: var(--space-5);
   padding-top: var(--space-3);
   padding-bottom: var(--space-3);
 }
@@ -346,27 +361,122 @@ a:hover {
   fill: var(--color-logo-dot);
 }
 
-/* Nav: uppercase teal section links; on phones a full-width row spread edge to edge. */
-.nav {
-  flex-basis: 100%;
+/* Menu button: uppercase and teal like the nav links, with a three-line icon; hidden from 56rem.
+   States: hover, focus-visible; .is-hover and .is-focus show them in the gallery. */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  padding: 0 var(--space-3);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-nav);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-700);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
+.menu-toggle:hover,
+.menu-toggle.is-hover {
+  background: var(--color-surface);
+  color: var(--color-nav-hover);
+}
+
+.menu-toggle__icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Site menu: a popover panel below the header, one link per row, with the page links after a divider.
+   It needs no script to open or close; js/site.js only closes it once a link is chosen. */
+.site-menu {
+  position: fixed;
+  inset: var(--offset-header) 0 auto;
+  width: auto;
+  height: auto;
+  max-height: calc(100dvh - var(--offset-header));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-2) var(--pad-page) var(--space-4);
+  border: 0;
+  border-bottom: var(--border-width-100) solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.site-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Nav: uppercase teal section links.
+   Page nav (.nav-pages): links to other pages, such as Articles, set apart by a divider.
+   State: aria-current="page" marks the link of the page shown, with an amber underline. */
 .nav__list {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 40rem) {
-  .nav {
-    flex-basis: auto;
+.nav-pages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: var(--border-width-100) solid var(--color-border);
+}
+
+.site-menu .nav__link {
+  justify-content: flex-start;
+}
+
+@media (min-width: 56rem) {
+  .menu-toggle {
+    display: none;
   }
 
-  .nav__list {
-    justify-content: flex-end;
+  .site-menu,
+  .site-menu:popover-open {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .nav__list,
+  .nav-pages {
+    flex-direction: row;
+  }
+
+  .nav-pages {
+    padding-top: 0;
+    padding-inline-start: var(--space-3);
+    border-top: 0;
+    border-inline-start: var(--border-width-100) solid var(--color-border);
+  }
+
+  .site-menu .nav__link {
+    justify-content: center;
   }
 }
 
@@ -401,6 +511,14 @@ a:hover {
 .nav__link:active,
 .nav__link.is-active {
   color: var(--color-text-muted);
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--color-nav-hover);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: var(--border-width-focus);
+  text-underline-offset: var(--space-2);
 }
 
 /* Button: link or button styled as an action. Variants: .btn--primary, .btn--secondary.
@@ -629,13 +747,348 @@ a:hover {
   margin-top: var(--space-4);
 }
 
-/* Prose: running text at a readable width. */
+/* Prose: running text at a readable width, with headings, lists, code, quotes and figures. */
 .prose {
   max-width: var(--width-text);
 }
 
-.prose p {
+.prose p,
+.prose ul,
+.prose ol {
   color: var(--color-text-muted);
+}
+
+.prose h2 {
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-3);
+}
+
+.prose h3 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: var(--space-5);
+}
+
+/* Lists stay compact, and nested lists keep the same full bullet. */
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose li + li {
+  margin-top: var(--space-1);
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: var(--space-1);
+  margin-bottom: 0;
+}
+
+.prose code {
+  padding: 0 var(--space-1);
+  background: var(--color-surface);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-code);
+  color: var(--color-text);
+  font-family: var(--font-code);
+  font-size: var(--text-code);
+}
+
+.prose pre {
+  overflow-x: auto;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-code);
+  line-height: var(--line-height-code);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.prose blockquote {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--border-width-focus) solid var(--color-accent);
+}
+
+.prose figure {
+  margin: var(--space-6) 0;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-code);
+}
+
+.prose figcaption {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* Slideshow: figures that take turns in one frame, one per --duration-slide, in a loop.
+   It needs no script: a stepped animation moves the track, and --slides follows the slide count (2 to 8).
+   Pause: a click on the frame toggles the .slideshow__pause checkbox laid over it, and a badge says Paused.
+   Each caption starts with a .slideshow__count, such as 2/4, then " · ".
+   Reduced motion: slides cut from one to the next without movement, so the loop still plays. */
+.slideshow {
+  --slides: 1;
+  margin: var(--space-6) 0;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(2):last-child) {
+  --slides: 2;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(3):last-child) {
+  --slides: 3;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(4):last-child) {
+  --slides: 4;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(5):last-child) {
+  --slides: 5;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(6):last-child) {
+  --slides: 6;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(7):last-child) {
+  --slides: 7;
+}
+
+.slideshow:has(.slideshow__slide:nth-child(8):last-child) {
+  --slides: 8;
+}
+
+.slideshow__frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.slideshow__track {
+  display: flex;
+  align-items: flex-start;
+  width: calc(var(--slides) * 100%);
+  animation: slideshow-advance calc(var(--slides) * var(--duration-slide)) steps(var(--slides)) infinite;
+}
+
+.slideshow:has(.slideshow__pause:checked) .slideshow__track {
+  animation-play-state: paused;
+}
+
+/* One slide moves the track by 1/--slides of its width; -100% would show the first slide again. */
+@keyframes slideshow-advance {
+  to {
+    translate: -100% 0;
+  }
+}
+
+.slideshow .slideshow__slide {
+  flex: 0 0 calc(100% / var(--slides));
+  margin: 0;
+}
+
+.slideshow__count {
+  color: var(--color-eyebrow);
+  font-weight: var(--font-weight-600);
+}
+
+/* The pause checkbox covers the whole frame, so a click anywhere on a slide toggles it. */
+.slideshow__pause {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slideshow__frame:has(.slideshow__pause:focus-visible),
+.slideshow__frame.is-focus {
+  outline: var(--border-width-focus) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.slideshow__frame:has(.slideshow__pause:checked)::after,
+.slideshow__frame.is-paused::after {
+  content: "Paused";
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-end: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-600);
+  pointer-events: none;
+}
+
+/* Overrides the global reduced-motion reset, which removes every animation: a cut is not movement. */
+@media (prefers-reduced-motion: reduce) {
+  .slideshow .slideshow__track {
+    animation: slideshow-advance calc(var(--slides) * var(--duration-slide)) steps(var(--slides)) infinite !important;
+  }
+
+  .slideshow:has(.slideshow__pause:checked) .slideshow__track {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Back link: a small uppercase link above a page title, leading to the parent page. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  margin-bottom: var(--space-2);
+  color: var(--color-eyebrow);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-700);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Article list: newest-first entries with a linked title, a meta line and a summary. */
+.article-list {
+  display: grid;
+  gap: var(--gap-block);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-list__item {
+  padding-bottom: var(--gap-block);
+  border-bottom: var(--border-width-100) solid var(--color-border);
+}
+
+.article-list__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.article-list__title {
+  margin-bottom: var(--space-2);
+}
+
+.article-list__link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.article-list__link:hover {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.article-list__meta {
+  margin-bottom: var(--space-2);
+  color: var(--color-eyebrow);
+  font-size: var(--text-small);
+}
+
+.article-list__summary {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Empty note: a framed line that says why a list has no entries yet. */
+.empty-note {
+  margin: 0 0 var(--space-5);
+  padding: var(--pad-card);
+  border: var(--border-width-100) dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
+}
+
+/* Article: one long-form text with a title block, a .prose body and a closing call to action. */
+.article {
+  padding: var(--pad-section) 0;
+}
+
+/* Fine print closes the page: it sits just above the footer line instead of above the section padding. */
+.article:has(.article__fineprint) {
+  padding-bottom: 0;
+}
+
+.article__header {
+  margin-bottom: var(--space-6);
+}
+
+/* Top line: the back link on the left and the meta line at the top right; the meta wraps below on phones. */
+.article__topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--gap-inline);
+  margin-bottom: var(--space-2);
+}
+
+.article__topline .back-link {
+  margin-bottom: 0;
+}
+
+.article__topline .article__meta {
+  margin-inline-start: auto;
+  color: var(--color-eyebrow);
+  text-align: end;
+}
+
+.article__title {
+  font-size: var(--text-title);
+}
+
+.article__lead {
+  color: var(--color-text-muted);
+  font-size: var(--text-lead);
+}
+
+.article__meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.article__footer {
+  margin-top: var(--gap-article-end);
+  padding-top: var(--space-6);
+  border-top: var(--border-width-100) solid var(--color-border);
+}
+
+.article__footer h2 {
+  font-size: var(--text-h3);
+}
+
+/* Article fine print: notices such as trademarks, well below the call to action at the very end. */
+.article__fineprint {
+  margin: var(--gap-fineprint) 0 var(--gap-fineprint-end);
+  color: var(--color-text-muted);
+  font-size: var(--text-fine);
 }
 
 /* Site footer: compact, centered closing line.
@@ -653,6 +1106,17 @@ a:hover {
   position: sticky;
   bottom: 0;
   z-index: var(--layer-header);
+}
+
+/* A short page still stretches to the window height, so its sticky footer ends at the window bottom. */
+body:has(> .site-footer--sticky) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body:has(> .site-footer--sticky) > main {
+  flex: 1 0 auto;
 }
 
 .site-footer p {

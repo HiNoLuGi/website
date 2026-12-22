@@ -6,11 +6,22 @@
   <title>HiNoLuGi | Legacy Modernization Engineering</title>
   <meta name="description" content="Independent legacy modernization engineering: readiness assessments, codebase analysis and migration planning, and specialist architecture for mainframe and other legacy systems.">
   <meta name="color-scheme" content="light dark">
-  <meta name="version" content="1.1.0">
+  <meta name="version" content="1.2.0">
+  <link rel="canonical" href="https://www.hinolugi.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HiNoLuGi">
+  <meta property="og:title" content="HiNoLuGi | Legacy Modernization Engineering">
+  <meta property="og:description" content="Independent legacy modernization engineering: readiness assessments, codebase analysis and migration planning, and specialist architecture for mainframe and other legacy systems.">
+  <meta property="og:url" content="https://www.hinolugi.com/">
+  <meta property="og:image" content="https://www.hinolugi.com/assets/og-logo.png">
+  <meta property="og:image:alt" content="The HiNoLuGi logo">
+  <link rel="alternate" type="application/rss+xml" title="HiNoLuGi articles" href="articles/feed.xml">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+  <link rel="license" href="LICENSE.md">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,14 +38,23 @@
         </svg>
         HiNoLuGi
       </a>
-      <nav class="nav" aria-label="Sections">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="#services">Services</a></li>
-          <li><a class="nav__link" href="#approach">Approach</a></li>
-          <li><a class="nav__link" href="#about">About</a></li>
-          <li><a class="nav__link" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <button class="menu-toggle" type="button" popovertarget="site-menu">
+        <svg class="menu-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <div class="site-menu" id="site-menu" popover>
+        <nav class="nav" aria-label="Sections">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#services">Services</a></li>
+            <li><a class="nav__link" href="#approach">Approach</a></li>
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="nav-pages" aria-label="Pages">
+          <a class="nav__link" href="articles/">Articles</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -149,7 +169,7 @@
 
   <footer class="site-footer site-footer--sticky">
     <div class="container">
-      <p>© 2026 HiNoLuGi BV (in formation)</p>
+      <p><a href="LICENSE.md" rel="license">© 2026 HiNoLuGi BV (in formation)</a></p>
     </div>
   </footer>
 </body>

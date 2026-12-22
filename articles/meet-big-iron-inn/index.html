@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet Big Iron Inn: a mainframe application built to test modernization | HiNoLuGi</title>
+  <meta name="description" content="Modernization tools need a real legacy application to prove themselves. Public ones are rare, so Big Iron Inn was written from scratch, and today it is open source.">
+  <meta name="author" content="Giovanni Pellicciotta">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://www.hinolugi.com/articles/meet-big-iron-inn/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HiNoLuGi">
+  <meta property="og:title" content="Meet Big Iron Inn: a mainframe application built to test modernization">
+  <meta property="og:description" content="Modernization tools need a real legacy application to prove themselves. Public ones are rare, so Big Iron Inn was written from scratch, and today it is open source.">
+  <meta property="og:url" content="https://www.hinolugi.com/articles/meet-big-iron-inn/">
+  <meta property="og:image" content="https://www.hinolugi.com/articles/meet-big-iron-inn/main-menu.png">
+  <meta property="og:image:alt" content="The Big Iron Inn main menu on a green 3270 screen">
+  <meta property="article:published_time" content="2026-12-22">
+  <link rel="alternate" type="application/rss+xml" title="HiNoLuGi articles" href="../feed.xml">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/site.js" defer></script>
+  <link rel="license" href="../../LICENSE.md">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header site-header--sticky">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="../../">
+        <svg class="logo" viewBox="22 10 156 179" aria-hidden="true" focusable="false">
+          <path class="logo__frame" d="M148.5 48L169.28 60L169.28 140L100 180L30.72 140L30.72 60L100 20L120.8 32" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter"/>
+          <path class="logo__smile" d="M68 108Q100 138 132 108" stroke-width="12" stroke-linecap="round"/>
+          <circle class="logo__mark" cx="112" cy="76" r="4"/>
+          <circle class="logo__mark" cx="124" cy="60" r="6"/>
+          <circle class="logo__dot" cx="145.6" cy="22" r="11"/>
+        </svg>
+        HiNoLuGi
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-menu">
+        <svg class="menu-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <div class="site-menu" id="site-menu" popover>
+        <nav class="nav" aria-label="Sections">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="../../#services">Services</a></li>
+            <li><a class="nav__link" href="../../#approach">Approach</a></li>
+            <li><a class="nav__link" href="../../#about">About</a></li>
+            <li><a class="nav__link" href="../../#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="nav-pages" aria-label="Pages">
+          <a class="nav__link" href="../">Articles</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <div class="container container--text">
+        <header class="article__header">
+          <div class="article__topline">
+            <a class="back-link" href="../">All articles</a>
+            <p class="article__meta"><time datetime="2026-12-22">22 December 2026</time> · Giovanni Pellicciotta · 3 min read</p>
+          </div>
+          <h1 class="article__title">Meet Big Iron Inn: a mainframe application built to test modernization</h1>
+          <p class="article__lead">Modernization tools need a real legacy application to prove themselves. Public ones are rare, so Big Iron Inn was written from scratch, and today it is open source.</p>
+        </header>
+
+        <div class="prose article__body">
+          <p>Every legacy modernization starts from an application that already runs.<br>
+             The tools that analyze and transform such applications need one as well: without a real application to work on, they prove very little.</p>
+          <p>Customer code can fill that role only partly, and only in the customer's own environment. It can't be shown in public, and its mix of technologies is fixed. It often runs to millions of lines, but much of that is boilerplate CRUD code. Testing the same pattern over and over proves little, however.<br>
+             A mature toolset needs an application that holds the cases that matter, in any mix of technologies. So where do you find one that you can run, study and share?</p>
+
+          <h2>Public examples are rare</h2>
+          <p>The best known is <a href="https://github.com/aws-samples/aws-mainframe-modernization-carddemo">AWS CardDemo</a>, a credit card management application. AWS publishes it under the Apache 2.0 license. It uses COBOL, CICS, VSAM and JCL, with optional Db2, IMS and MQ modules.</p>
+          <p>CardDemo is a valuable benchmark, and HiNoLuGi uses it too, but AWS chose which technologies it uses and what it does. Testing other technologies, or functions it lacks, would mean maintaining a fork of someone else's application.</p>
+
+          <h2>A hotel front desk, written from scratch</h2>
+          <p>Big Iron Inn is the front desk of a hotel that doesn't exist. Guests book rooms, check in, run up a bill and check out. Everyone knows that story, so a demo needs no explanation of the business.</p>
+          <p>The functional specification came first: the screens, messages, business rules, batch jobs and seed data. The code followed from it. Everything was written from scratch, so it holds no one else's intellectual property.</p>
+          <div class="slideshow" role="group" aria-roledescription="slideshow" aria-label="Big Iron Inn screens">
+            <div class="slideshow__frame">
+              <div class="slideshow__track">
+                <figure class="slideshow__slide">
+                  <img src="main-menu.png" alt="The Big Iron Inn main menu on a green 3270 screen, listing eight front desk functions." width="992" height="608">
+                  <figcaption><span class="slideshow__count">1/7</span> · The main menu lists the eight front desk functions.</figcaption>
+                </figure>
+                <figure class="slideshow__slide">
+                  <img src="room-availability.png" alt="The room availability screen for two guests and two nights, listing four room types with their rate, free rooms and stay total." width="992" height="608">
+                  <figcaption><span class="slideshow__count">2/7</span> · Room availability shows each room type with its free rooms and the price of the stay.</figcaption>
+                </figure>
+                <figure class="slideshow__slide">
+                  <img src="guest-added.png" alt="The guest maintenance screen confirming that guest 000016, Marta Quill, is added with Silver loyalty." width="992" height="608">
+                  <figcaption><span class="slideshow__count">3/7</span> · Guest maintenance adds Marta Quill as guest 000016, with Silver loyalty.</figcaption>
+                </figure>
+                <figure class="slideshow__slide">
+                  <img src="reservation-booked.png" alt="The reservation screen confirming that reservation 0000031 is booked for a standard double room, with a 5% discount." width="992" height="608">
+                  <figcaption><span class="slideshow__count">4/7</span> · The booking takes 5% off the room rate for Silver loyalty.</figcaption>
+                </figure>
+                <figure class="slideshow__slide">
+                  <img src="check-in.png" alt="The check-in screen confirming that the guest of reservation 0000031 is checked in to room 103." width="992" height="608">
+                  <figcaption><span class="slideshow__count">5/7</span> · Check-in puts the guest in room 103.</figcaption>
+                </figure>
+                <figure class="slideshow__slide">
+                  <img src="folio.png" alt="The folio screen after a restaurant charge, showing the deposit, the charge with its tax, and a balance of -23.54." width="992" height="608">
+                  <figcaption><span class="slideshow__count">6/7</span> · The folio adds tax to a restaurant charge and shows the new balance.</figcaption>
+                </figure>
+                <figure class="slideshow__slide">
+                  <img src="housekeeping-sweep.png" alt="The housekeeping sweep screen showing all four floors done: 3 rooms cleaned and 4 set for service." width="992" height="608">
+                  <figcaption><span class="slideshow__count">7/7</span> · The housekeeping sweep updates the room states floor by floor.</figcaption>
+                </figure>
+              </div>
+              <input class="slideshow__pause" type="checkbox" aria-label="Pause the slideshow">
+            </div>
+          </div>
+          <p>The application is small, but it holds the essential parts that make up real mainframe applications:</p>
+          <ul>
+            <li>Nine online functions on 3270 screens, from room availability to a housekeeping sweep.</li>
+            <li>Five batch jobs, including a night audit that can stop halfway and restart where it left off.</li>
+            <li>A shared pricing routine that both online and batch programs call.</li>
+            <li>Several users at once, with checks that catch two people changing the same record.</li>
+          </ul>
+
+          <h2>One specification, several mainframe stacks</h2>
+          <p>Real estates mix technologies, so one specification drives several variants. For the same input, each variant shows the same screens, messages and data.</p>
+          <ul>
+            <li>Today, these variants are complete:
+              <ul>
+                <li>COBOL with CICS and Db2.</li>
+                <li>COBOL with CICS and VSAM.</li>
+              </ul>
+            </li>
+            <li>Soon, these variants follow:
+              <ul>
+                <li>ADS/Online and COBOL with IDMS.</li>
+                <li>PL/I with CICS and Db2.</li>
+                <li>COBOL with IMS.</li>
+              </ul>
+            </li>
+          </ul>
+          <p>That sameness is the point. Shared seed data and 59 acceptance scenarios define what every variant must produce. The same functions in different technologies make analysis results easy to compare.<br>
+             This makes the variants a natural test bed for business rule extraction too. Rules extracted from the Db2 variant should match those from the VSAM variant, and later those from PL/I or IMS. Where they differ, the extraction method is the first suspect.</p>
+
+          <h2>Open source, from today</h2>
+          <p>Big Iron Inn is now on GitHub under the MIT license: <a href="https://github.com/HiNoLuGi/big-iron-inn">github.com/HiNoLuGi/big-iron-inn</a>. It holds the specifications, the source of both variants, the seed data and the scenarios.</p>
+          <p>Use it to try an analysis tool, to train a team, or to test your own ideas. Running it natively needs z/OS with CICS and COBOL, plus Db2 for one variant.<br>
+             Feedback is welcome.</p>
+
+          <h2>What comes next</h2>
+          <p>Big Iron Inn exists to test and demonstrate a new toolset for legacy modernization that HiNoLuGi is developing. While the toolset is new, the know-how behind it comes from decades of experience in modernization projects.</p>
+          <p>Upcoming articles zoom in on the toolset's analysis capabilities, using Big Iron Inn and AWS CardDemo as examples: what is in the code, how it connects, and what it does.</p>
+        </div>
+
+        <footer class="article__footer">
+          <h2>Planning or rescuing a legacy modernization?</h2>
+          <p class="article__lead">Tell me what is slowing you down.<br>
+            A first contact is always free of charge and without any obligation.</p>
+          <div class="actions actions--center">
+            <a class="btn btn--primary" href="mailto:info@hinolugi.com">Email me</a>
+            <a class="btn btn--secondary" href="https://www.linkedin.com/in/gpellicciotta/">Connect on LinkedIn</a>
+          </div>
+        </footer>
+        <p class="article__fineprint">IBM, z/OS, CICS, Db2 and IMS are trademarks of IBM. AWS has not reviewed or endorsed this article.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer site-footer--sticky">
+    <div class="container">
+      <p><a href="../../LICENSE.md" rel="license">© 2026 HiNoLuGi BV (in formation)</a></p>
+    </div>
+  </footer>
+</body>
+</html>
