@@ -52,6 +52,8 @@
   /* Spacing in the element's own text size. */
   --space-em-100: 1em;
   --space-em-1000: 10em;
+  --space-em-20: 0.2em;
+  --font-size-em-80: 0.8em;
 
   /* Radii, shadows, layers and widths. */
   --radius-100: 0.5rem;
@@ -240,13 +242,31 @@ p {
   margin: 0 0 var(--space-4);
 }
 
+/* Links: teal and not underlined, with an underline on hover and keyboard focus. */
 a {
   color: var(--color-link);
+  text-decoration: none;
   text-underline-offset: 0.2em;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* A link inside running text is also heavier, so color is not its only cue. */
+main :is(p, li, dd) a:not([class]) {
+  font-weight: var(--font-weight-600);
+}
+
+/* An external link in the page content ends in an arrow; buttons and linked images do not. */
+main a[href^="https://"]:not(.btn, [href^="https://www.hinolugi.com"], :has(img))::after {
+  content: "\2060\2197\FE0E";
+  content: "\2060\2197\FE0E" / "";
+  margin-inline-start: var(--space-em-20);
+  font-size: var(--font-size-em-80);
+  line-height: 0;
+  vertical-align: super;
 }
 
 :focus-visible,
@@ -648,6 +668,17 @@ a:hover {
   }
 }
 
+/* Paired card grid: one column on phones, two from 48rem, for cards of running text in a narrow column. */
+.card-grid--pairs {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .card-grid--pairs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Card: a bordered block for one offer. Optional .card__audience band names who it is for,
    pinned to the bottom edge so the bands line up across a row. */
 .card {
@@ -681,6 +712,17 @@ a:hover {
   margin: auto calc(-1 * var(--pad-card)) 0;
   padding: var(--space-4) var(--pad-card);
   border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--color-band);
+  color: var(--color-on-band);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-600);
+}
+
+/* Card heading: the topic of a card, on a band along its top edge. */
+.card .card__heading {
+  margin: calc(-1 * var(--pad-card)) calc(-1 * var(--pad-card)) var(--space-5);
+  padding: var(--space-4) var(--pad-card);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--color-band);
   color: var(--color-on-band);
   font-size: var(--text-small);
@@ -772,6 +814,12 @@ a:hover {
 .prose ol {
   margin: 0 0 var(--space-4);
   padding-inline-start: var(--space-5);
+}
+
+/* A sentence that leads into a list stays close to it. */
+.prose p:has(+ ul),
+.prose p:has(+ ol) {
+  margin-bottom: var(--space-1);
 }
 
 /* Lists stay compact, and nested lists keep the same full bullet. */
@@ -1025,6 +1073,39 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+/* Details list: bold labels above their values on phones, beside them from 40rem, such as company details.
+   An abbr in it shows a tooltip. */
+.details {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 var(--space-4);
+}
+
+.details dt {
+  font-weight: var(--font-weight-700);
+}
+
+.details dd {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 40rem) {
+  .details {
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .details dd {
+    margin: 0;
+  }
+}
+
+.details abbr {
+  cursor: help;
+  text-decoration: none;
+}
+
 /* Article: one long-form text with a title block, a .prose body and a closing call to action. */
 .article {
   padding: var(--pad-section) 0;
@@ -1039,7 +1120,7 @@ a:hover {
   margin-bottom: var(--space-6);
 }
 
-/* Top line: the back link on the left and the meta line at the top right; the meta wraps below on phones. */
+/* Top line: the back link or eyebrow on the left and the meta line at the top right; the meta wraps below on phones. */
 .article__topline {
   display: flex;
   flex-wrap: wrap;
@@ -1049,7 +1130,8 @@ a:hover {
   margin-bottom: var(--space-2);
 }
 
-.article__topline .back-link {
+.article__topline .back-link,
+.article__topline .eyebrow {
   margin-bottom: 0;
 }
 
